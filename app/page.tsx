@@ -1,6 +1,6 @@
-'use client';
+"use client";
 
-import { useState, useCallback, use, useEffect } from 'react';
+import { useState, useCallback, use, useEffect } from "react";
 
 interface DailyEntry {
   id: string;
@@ -25,20 +25,20 @@ interface DailyEntry {
 function FinanceApp() {
   const [entries, setEntries] = useState<DailyEntry[]>([]);
   const [currentDate, setCurrentDate] = useState(() => {
-    return new Date().toISOString().split('T')[0];
+    return new Date().toISOString().split("T")[0];
   });
-  const [morningCash, setMorningCash] = useState('');
-  const [afternoonCash, setAfternoonCash] = useState('');
-  const [eveningCash, setEveningCash] = useState('');
-  const [cardGross, setCardGross] = useState('');
-  const [cardNet, setCardNet] = useState('');
-  const [pix, setPix] = useState('');
+  const [morningCash, setMorningCash] = useState("");
+  const [afternoonCash, setAfternoonCash] = useState("");
+  const [eveningCash, setEveningCash] = useState("");
+  const [cardGross, setCardGross] = useState("");
+  const [cardNet, setCardNet] = useState("");
+  const [pix, setPix] = useState("");
   const [copied, setCopied] = useState(false);
   const [isLoaded, setIsLoaded] = useState(false);
 
   useEffect(() => {
     if (!isLoaded) {
-      const saved = localStorage.getItem('financeEntries');
+      const saved = localStorage.getItem("financeEntries");
       if (saved) {
         setEntries(JSON.parse(saved));
       }
@@ -47,12 +47,12 @@ function FinanceApp() {
   }, [isLoaded]);
 
   const clearForm = useCallback(() => {
-    setMorningCash('');
-    setAfternoonCash('');
-    setEveningCash('');
-    setCardGross('');
-    setCardNet('');
-    setPix('');
+    setMorningCash("");
+    setAfternoonCash("");
+    setEveningCash("");
+    setCardGross("");
+    setCardNet("");
+    setPix("");
   }, []);
 
   const saveEntry = useCallback(() => {
@@ -77,38 +77,48 @@ function FinanceApp() {
 
     const updatedEntries = [...entries, newEntry];
     setEntries(updatedEntries);
-    localStorage.setItem('financeEntries', JSON.stringify(updatedEntries));
-    
+    localStorage.setItem("financeEntries", JSON.stringify(updatedEntries));
+
     clearForm();
-  }, [currentDate, morningCash, afternoonCash, eveningCash, cardGross, cardNet, pix, entries, clearForm]);
+  }, [
+    currentDate,
+    morningCash,
+    afternoonCash,
+    eveningCash,
+    cardGross,
+    cardNet,
+    pix,
+    entries,
+    clearForm,
+  ]);
 
   const generateReport = (entry: DailyEntry) => {
-    const dateFormatted = new Date(entry.date).toLocaleDateString('pt-BR', {
-      day: '2-digit',
-      month: '2-digit',
-      year: 'numeric',
+    const dateFormatted = new Date(entry.date).toLocaleDateString("pt-BR", {
+      day: "2-digit",
+      month: "2-digit",
+      year: "numeric",
     });
 
     let report = `${dateFormatted}\n`;
 
     if (entry.morning.cash > 0) {
-      report += `\nManhã¹¹\n*Dinheiro*\nR$ ${entry.morning.cash.toFixed(2).replace('.', ',')}\n`;
+      report += `\nManhã\n*Dinheiro*\nR$ ${entry.morning.cash.toFixed(2).replace(".", ",")}\n`;
     }
 
     if (entry.afternoon.cash > 0) {
-      report += `\nTarde\n*Dinheiro*\nR$ ${entry.afternoon.cash.toFixed(2).replace('.', ',')}\n`;
+      report += `\nTarde\n*Dinheiro*\nR$ ${entry.afternoon.cash.toFixed(2).replace(".", ",")}\n`;
     }
 
     if (entry.evening.cash > 0) {
-      report += `\nNoite\n*Dinheiro*\nR$ ${entry.evening.cash.toFixed(2).replace('.', ',')}\n`;
+      report += `\nNoite\n*Dinheiro*\nR$ ${entry.evening.cash.toFixed(2).replace(".", ",")}\n`;
     }
 
     if (entry.cardMachine.gross > 0 || entry.cardMachine.net > 0) {
-      report += `\n*Maquininha*\nBruto: R$ ${entry.cardMachine.gross.toFixed(2).replace('.', ',')}\nLiquido: R$ ${entry.cardMachine.net.toFixed(2).replace('.', ',')}\n`;
+      report += `\n*Maquininha*\nBruto: R$ ${entry.cardMachine.gross.toFixed(2).replace(".", ",")}\nLiquido: R$ ${entry.cardMachine.net.toFixed(2).replace(".", ",")}\n`;
     }
 
     if (entry.pix > 0) {
-      report += `\n*Pix*\nR$ ${entry.pix.toFixed(2).replace('.', ',')}\n`;
+      report += `\n*Pix*\nR$ ${entry.pix.toFixed(2).replace(".", ",")}\n`;
     }
 
     return report;
@@ -122,16 +132,20 @@ function FinanceApp() {
   };
 
   const deleteEntry = (id: string) => {
-    const updatedEntries = entries.filter(e => e.id !== id);
+    const updatedEntries = entries.filter((e) => e.id !== id);
     setEntries(updatedEntries);
-    localStorage.setItem('financeEntries', JSON.stringify(updatedEntries));
+    localStorage.setItem("financeEntries", JSON.stringify(updatedEntries));
   };
 
-  const totalCash = entries.reduce((acc, e) => 
-    acc + e.morning.cash + e.afternoon.cash + e.evening.cash, 0
+  const totalCash = entries.reduce(
+    (acc, e) => acc + e.morning.cash + e.afternoon.cash + e.evening.cash,
+    0,
   );
-  
-  const totalCardGross = entries.reduce((acc, e) => acc + e.cardMachine.gross, 0);
+
+  const totalCardGross = entries.reduce(
+    (acc, e) => acc + e.cardMachine.gross,
+    0,
+  );
   const totalCardNet = entries.reduce((acc, e) => acc + e.cardMachine.net, 0);
   const totalPix = entries.reduce((acc, e) => acc + e.pix, 0);
 
@@ -144,7 +158,7 @@ function FinanceApp() {
 
         <div className="bg-white rounded-lg shadow p-4 mb-6">
           <h2 className="text-lg font-semibold mb-4 text-gray-700">
-            Novo Lanç¹¹amento
+            Novo Lançamento
           </h2>
 
           <div className="mb-4">
@@ -260,19 +274,27 @@ function FinanceApp() {
             <div className="space-y-2 text-sm">
               <div className="flex justify-between">
                 <span className="text-gray-600">Dinheiro Total:</span>
-                <span className="font-semibold">R$ {totalCash.toFixed(2).replace('.', ',')}</span>
+                <span className="font-semibold">
+                  R$ {totalCash.toFixed(2).replace(".", ",")}
+                </span>
               </div>
               <div className="flex justify-between">
                 <span className="text-gray-600">Maquininha (Bruto):</span>
-                <span className="font-semibold">R$ {totalCardGross.toFixed(2).replace('.', ',')}</span>
+                <span className="font-semibold">
+                  R$ {totalCardGross.toFixed(2).replace(".", ",")}
+                </span>
               </div>
               <div className="flex justify-between">
                 <span className="text-gray-600">Maquininha (Lí¹¹quido):</span>
-                <span className="font-semibold">R$ {totalCardNet.toFixed(2).replace('.', ',')}</span>
+                <span className="font-semibold">
+                  R$ {totalCardNet.toFixed(2).replace(".", ",")}
+                </span>
               </div>
               <div className="flex justify-between">
                 <span className="text-gray-600">Pix Total:</span>
-                <span className="font-semibold">R$ {totalPix.toFixed(2).replace('.', ',')}</span>
+                <span className="font-semibold">
+                  R$ {totalPix.toFixed(2).replace(".", ",")}
+                </span>
               </div>
             </div>
           </div>
@@ -285,10 +307,13 @@ function FinanceApp() {
             </h2>
             <div className="space-y-4">
               {entries.map((entry) => (
-                <div key={entry.id} className="border border-gray-200 rounded p-3">
+                <div
+                  key={entry.id}
+                  className="border border-gray-200 rounded p-3"
+                >
                   <div className="flex justify-between items-start mb-2">
                     <h3 className="font-semibold text-gray-800">
-                      {new Date(entry.date).toLocaleDateString('pt-BR')}
+                      {new Date(entry.date).toLocaleDateString("pt-BR")}
                     </h3>
                     <button
                       onClick={() => deleteEntry(entry.id)}
@@ -297,25 +322,38 @@ function FinanceApp() {
                       Excluir
                     </button>
                   </div>
-                  
+
                   <div className="text-sm text-gray-600 space-y-1 mb-3">
                     {entry.morning.cash > 0 && (
-                      <div>Manhã¹¹: R$ {entry.morning.cash.toFixed(2).replace('.', ',')}</div>
+                      <div>
+                        Manhã¹¹: R${" "}
+                        {entry.morning.cash.toFixed(2).replace(".", ",")}
+                      </div>
                     )}
                     {entry.afternoon.cash > 0 && (
-                      <div>Tarde: R$ {entry.afternoon.cash.toFixed(2).replace('.', ',')}</div>
+                      <div>
+                        Tarde: R${" "}
+                        {entry.afternoon.cash.toFixed(2).replace(".", ",")}
+                      </div>
                     )}
                     {entry.evening.cash > 0 && (
-                      <div>Noite: R$ {entry.evening.cash.toFixed(2).replace('.', ',')}</div>
-                    )}
-                    {(entry.cardMachine.gross > 0 || entry.cardMachine.net > 0) && (
                       <div>
-                        Maquininha: R$ {entry.cardMachine.gross.toFixed(2).replace('.', ',')} / 
-                        R$ {entry.cardMachine.net.toFixed(2).replace('.', ',')}
+                        Noite: R${" "}
+                        {entry.evening.cash.toFixed(2).replace(".", ",")}
+                      </div>
+                    )}
+                    {(entry.cardMachine.gross > 0 ||
+                      entry.cardMachine.net > 0) && (
+                      <div>
+                        Maquininha: R${" "}
+                        {entry.cardMachine.gross.toFixed(2).replace(".", ",")} /
+                        R$ {entry.cardMachine.net.toFixed(2).replace(".", ",")}
                       </div>
                     )}
                     {entry.pix > 0 && (
-                      <div>Pix: R$ {entry.pix.toFixed(2).replace('.', ',')}</div>
+                      <div>
+                        Pix: R$ {entry.pix.toFixed(2).replace(".", ",")}
+                      </div>
                     )}
                   </div>
 
@@ -323,11 +361,11 @@ function FinanceApp() {
                     onClick={() => copyReport(entry)}
                     className={`w-full py-2 rounded font-medium transition ${
                       copied
-                        ? 'bg-green-500 text-white'
-                        : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
+                        ? "bg-green-500 text-white"
+                        : "bg-gray-100 text-gray-700 hover:bg-gray-200"
                     }`}
                   >
-                    {copied ? 'Copiado!' : 'Copiar Relatório'}
+                    {copied ? "Copiado!" : "Copiar Relatório"}
                   </button>
                 </div>
               ))}
